@@ -151,12 +151,14 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
         boss_stats (dict): Dictionary mapping boss names (str) to their attribute dictionaries 
                            (e.g., {'Corrupted Guard': {'health': 70, 'attack': 12}}).
         player_stats (dict): Dictionary containing player attributes (e.g., 'name', 'health', 'base_attack').
-        inventory (list): A list of item/weapon strings currently held by the player.
+        inventory (dict): Dictionary mapping item/weapon names (str) to their quantities (int)
+            currently held by the player (e.g., {'Health Potion': 2, 'Sword': 1})
 
     Side Effects:
         - Modifies the player's health in player_stats.
         - Modifies the selected boss's health inside boss_stats.
-        - Removes used consumable items from the inventory list.
+        - Decrements quantities of used consumable items in the inventory dictionary 
+          (and removes keys when depleted).
         - Prints the battle logs to keep track of who is winning.
 
     Returns:
@@ -202,13 +204,15 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
         action = input("Choose an action ([A]ttack or [U]se Item): ").strip().lower()
 
         if action == "u":
-            usable_items = [item for item in inventory if item in consumables]
+            usable_items = {item: qty for item, qty in inventory.items() if item in consumables and qty > 0}
+
             if not usable_items:
                 print("You have no usable items! You lose your turn fumbling through your bag.")
             else:
-                print(f"Usable items: {', '.join(usable_items)}")
+                formatted_items = [f"{item} (x{qty})" for item, qty in usable_items.items()]
+                print(f"Usable items: {', '.join(formatted_items)}")
                 chosen_item = input("Type the exact name of the item to use: ").strip()
-                
+
                 if chosen_item in usable_items:
                     effect = consumables[chosen_item]
                     if effect["heal"] > 0:
@@ -217,12 +221,16 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
                     if effect["buff"] > 0:
                         damage_buff += effect["buff"]
                         print(f"Used {chosen_item}! Next attack gains +{effect['buff']} damage.")
-                    
-                    inventory.remove(chosen_item)
+
+                    inventory[chosen_item] -= 1
+                    if inventory[chosen_item] <= 0:
+                        inventory.pop(chosen_item)
                 else:
                     print("Invalid item name. Turn wasted!")
+
         else:
-            owned_weapons = [w for w in inventory if w in weapon_damage]
+            owned_weapons = [w for w, qty in inventory.items() if w in weapon_damage and qty > 0]
+
             if owned_weapons:
                 best_weapon = max(owned_weapons, key=lambda w: weapon_damage[w])
                 dmg = weapon_damage[best_weapon] + damage_buff
@@ -231,13 +239,12 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
                 dmg = player_stats.get("base_attack", 5) + damage_buff
                 weapon_used = "fists"
 
-            damage_buff = 0 
-            
+            damage_buff = 0
             current_boss["health"] = max(0, current_boss["health"] - dmg)
             print(f"{player_name} attacks {boss_name} with {weapon_used} for {dmg} damage!")
 
-        if current_boss["health"] <= 0:
-            break
+            if current_boss["health"] <= 0:
+                break
 
         boss_dmg = max(1, current_boss["attack"] + random.randint(-5, 5))
         player_stats["health"] = max(0, player_stats["health"] - boss_dmg)
