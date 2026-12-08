@@ -99,7 +99,7 @@ def view_weapons_and_items(inventory):
         items_available (dict) = A dictionary that holds item name,
         quantity of the item, and the description of the item. 
     """
-    weapon_damage= {}
+    weapon_saved = {}
     items_avaliable= {}
     
     weapon_stats = {
@@ -131,7 +131,7 @@ def view_weapons_and_items(inventory):
         
         if item in weapon_stats:
             
-            weapon_damage[item] = {
+            weapon_saved[item] = {
                 "Quantity": quantity,
                 "Damage": weapon_stats[item] 
             }
@@ -142,7 +142,34 @@ def view_weapons_and_items(inventory):
                 "Description": item_description[item]
             }
         
-    return weapon_damage, items_avaliable
+    return weapon_saved, items_avaliable
+
+def display_inventory(inventory):
+    weapons_saved,items_avaliable = view_weapons_and_items(inventory)
+    print("\n========== YOUR INVENTORY ==========")
+    print("\n WEAPONS:")
+    
+    if weapons_saved:
+        for weapon,detail in weapons_saved.items():
+            print(f"{weapon} | Quantity: {detail['Quantity']}")
+            print(f"Damage: {detail['Damage']}")
+    else:
+        print("You currently have no weapons!")
+    
+    print("\nITEMS:")
+    
+    if items_avaliable:
+        for item, detail in items_avaliable.items():
+            print(F"{item} | Quantity: {detail['Quantity']}")
+            print(f"| {detail['Description']}")
+    else:
+        print('You have no items!')
+        
+    print("=========================================")
+            
+
+
+
 
 def simulate_boss_battle(boss_stats, player_stats, inventory):
     """Simulates a battle between the player and a specific boss looked up from the dictionary.
@@ -262,7 +289,7 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
     }
     
 
-def reset_endings(player_input, player, checkpoint, endings):
+def reset_endings(player_input, player_stats, checkpoint, endings):
     """Handle resets and endings of the game. 
 
     Args:
@@ -331,3 +358,28 @@ def story_info(choice, scene): # TODO: Implement ArgParser function
     
     for line in scene[choice]:
         print(line)
+    print(F"\nYou discovered a item in the room!")
+    addto_inventory(inventory,3)
+
+def main():
+    inventory = {}
+    player_stats = {
+        "name": "The Hero",
+        "health": 100   
+    }
+    boss_stats = {
+        "Corrupted Guard":{
+            "health": 70,
+            "attack": 12
+        }
+    }
+    checkpoint = {
+        "player_stats": copy.deepcopy(player_stats),
+        "inventory": copy.deepcopy(inventory),
+        "boss_stats": copy.deepcopy(boss_stats)
+    }
+    endings = {
+        "reset": "You have reseted the game",
+        "quit": "You have left the adventure."
+    }
+    story_scenes = {}
