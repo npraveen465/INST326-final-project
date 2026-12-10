@@ -2,9 +2,9 @@
 
 ## Purpose of Each File
 
-* **'README.md'**: Documentation explaining repository structure, setup and execution instructions, user gameplay guide, annotated bibliography, and the team attribution table.
-* **'Mystery_Game.py'**: Main Python program containing the core game logic, classes, and functions
-* **'.json'**: External data file storing
+* **`README.md`**: Documentation explaining repository structure, setup and execution instructions, user gameplay guide, annotated bibliography, and the team attribution table.
+* **`Mystery_Game.py`**: Main Python program containing the core game logic, classes, and functions
+* **`.json`**: External data file storing
 
 ---
 
