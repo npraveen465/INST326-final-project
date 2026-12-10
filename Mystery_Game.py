@@ -154,6 +154,16 @@ def view_weapons_and_items(inventory):
     return weapon_saved, items_avaliable
 
 def display_inventory(inventory):
+    """Displays the inventory of the player of weapons and items
+    
+        Args:
+            inventory (dict): A dictonary that holds the player's weapons and items
+            
+        Side Effects:
+            Prints the player's weapon quantity and damage while as well
+        prints the player's items that they are holding and what each item does. Will
+        also display no items or weapons if none in inventory. 
+    """
     weapons_saved,items_avaliable = view_weapons_and_items(inventory)
     print("\n========== YOUR INVENTORY ==========")
     print("\n WEAPONS:")
@@ -298,7 +308,7 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
     }
     
 
-def reset_endings(player_input, player_stats, checkpoint, endings):
+def reset_endings(player_input, player_stats,boss_stats,inventory, checkpoint, endings):
     """Handle resets and endings of the game. 
 
     Args:
@@ -401,8 +411,8 @@ def main():
     }
     boss_stats = {
         "Corrupted Guard":{
-            "health": 70,
-            "attack": 12
+            "health": 130,
+            "attack": 20
         }
     }
     checkpoint = {

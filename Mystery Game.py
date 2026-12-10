@@ -308,7 +308,7 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
     }
     
 
-def reset_endings(player_input, player_stats, checkpoint, endings):
+def reset_endings(player_input, player_stats,boss_stats,inventory,checkpoint, endings):
     """Handle resets and endings of the game. 
 
     Args:
