@@ -390,7 +390,7 @@ def main():
         "boss_stats": copy.deepcopy(boss_stats)
     }
     endings = {
-        "reset": "You have reseted the game",
+        "reset": "You have restarted the game",
         "quit": "You have left the adventure."
     }
 
