@@ -377,7 +377,7 @@ def parse_args(argslist):
         argslist(list of str): arguments from command-line
     Returns:
         dict(int key, str list): A dict of story scene information as 
-        string lists with int values from JSON input file.
+        string lists with int keys from JSON input file.
     """
     parser = ArgumentParser()
     parser.add_argument("filename", help="path to JSON story file")
