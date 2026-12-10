@@ -37,7 +37,9 @@
 15. The game program will finally ask if the player will like to restart the game from zero or quit playing it.
 16. This will require the player to indicate a 1 or 2 for their decision
 17. If the player decides to restart, the player will start again with zero items and zero weapons and pick room 1. Also with a message that they restarted the game.
-18. If the player quits, the game will display "Quit Game" and what items/weapons and the health the player had left.
+18. If the player quits, the game will display "Quit Game" and what items/weapons and the health the player had left. 
+
+---
 
 ## Attribution
 | Method/function          | Primary author                   | Techniques demonstrated |
