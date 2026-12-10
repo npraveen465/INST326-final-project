@@ -52,7 +52,7 @@
 | `view_weapons_and_items` | Gabriel Castillo                 | Sequence unpacking |
 | `display_inventory`      | Gabriel Castillo                 |  F-strings containing expressions|
 | `story_info`             | Corvidae Luz Dulcey Opina Nguyen | Optional parameters and/or keyword arguments |
-| `reset_endings`          | Josiah Beaubrun                  | Exception Handling |
+| `reset_endings`          | Josiah Beaubrun                  | Exception handling |
 
 
 | | |
