@@ -26,6 +26,7 @@
 4. Once the input is validated, the game will display a mini description of the lore of the room and that the player found something in the room.
 5. The something in the room can be a weapon or item for which the player will be prompted to input a number between and including 0,1, 1, and 2.
 6. Likewise, there will be input validation and the player will be asked again to input one of those 3 numbers.
+7. The display inventory will show the weapons' quantity, weapon damage, items, and item functions such as "Strength Potion": "Gives an extra 20 damage for next attack". 
 8. After the player has decided on the random weapon/item, they will be prompted again to pick a different room with a display of their current inventory so players can see what they currently have.
 9. The selection of rooms and items/weapons will repeat 4 times in total before the boss battle of the enemy called the Corrupted Guard.
 10. When the boss battle starts, the player will be asked to input an A for Attack or U to use an item. If the input is invalid, in this phase it will result in an automatic attack.
