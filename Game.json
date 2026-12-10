@@ -1,0 +1,20 @@
+{
+    "scenes": [
+        {
+            "1": ["Library", "You enter the library. There are a lot of old books and small chests."],
+            "2": ["Kitchen", "You enter the kitchen. Everything has mold, but there are a lot of cabinets."]
+        },
+        {
+            "1": ["Dungeon", "You enter the dungeon. You see bones of old warriors, and they may have something you want ."],
+            "2": ["Bedroom", "You enter the bedroom. This must have been a bedroom of the king; you may find cool items here ."]
+        },
+        {
+            "1": ["Chapel", "You enter the chapel. There are sacred items around the floor."],
+            "2": ["Storage Room", "You enter the storage room. You discover old weapons and potions."]
+        },
+        {
+            "1": ["Tower", "You climb the tower and discover a secret passage."],
+            "2": ["Throne Room", "You enter the throne room. The Corrupted Guard appears!"]
+        }
+    ]
+}

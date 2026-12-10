@@ -1,8 +1,10 @@
 import random
 import copy
+import json
 
 inventory = {}
 choices = dict()
+current_room_boss = "Corrupted Guard"
 
 def addto_inventory(inventory, options):
     """
@@ -65,25 +67,32 @@ def addto_inventory(inventory, options):
         i += 1
             
     player_choice = input(f"Pick an item or weapon by inputting its number: {display_options}")
-    
-    if player_choice.isdigit():
-        player_choice = int(player_choice)
-    else:
-        raise ValueError("You must input a valid choice number")
-    
-    
-    
-    if 0 <= player_choice < options:
-        addition = listChoice[player_choice]
-        if addition in inventory:
-            inventory[addition] = (inventory[addition] + 1)
+    while True:
+        if player_choice.isdigit():
+            player_choice = int(player_choice)
         else:
-            inventory[addition] = 1
-    else:
-        raise ValueError("You must input a valid choice number")
+            print("You must input a valid choice number.")
+            player_choice = input("Pick an item or weapon by inputting its number: ")
+            continue
+        
+        
+        
+        if 0 <= player_choice < options:
+            addition = listChoice[player_choice]
+            if addition in inventory:
+                inventory[addition] = (inventory[addition] + 1)
+            else:
+                inventory[addition] = 1
+                
+            print(f"You collected: {addition}")
+            break
+            
+        else:
+            print("You must input a valid choice number.")
+            player_choice = input("Pick an item or weapon by inputting its number: ")
 
 def view_weapons_and_items(inventory):
-    """ Displays the weapons and items the player is currently holding
+    """ Records the weapons and items the player is currently holding
     
 
     Args:
@@ -362,7 +371,9 @@ def story_info(choice, scene): # TODO: Implement ArgParser function
     addto_inventory(inventory,3)
 
 def main():
+    global inventory, current_room_boss
     inventory = {}
+    current_room_boss = "Corrupted Guard"
     player_stats = {
         "name": "The Hero",
         "health": 100   
@@ -382,4 +393,43 @@ def main():
         "reset": "You have reseted the game",
         "quit": "You have left the adventure."
     }
-    story_scenes = {}
+
+    with open("Game.json", "r") as file:
+        story_scenes = json.load(file)["scenes"]
+    
+    for scene in story_scenes:
+        print("\n ========== YOU ENTERED THE DARK CASTLE ==========")
+        print("Please choose a room:")
+        
+        for number, room in scene.items():
+            print(number +". "+ room[0])
+        
+        choice = input("Enter the number of choice for your room: ")
+        
+        while choice not in scene:
+            print("Invalid choice! Please choose 1 or 2.")
+            choice = input("Enter your choice: ")
+        room_scene = {
+            1: [scene["1"][1]],
+            2: [scene["2"][1]]
+            }
+        story_info(int(choice), room_scene)
+        display_inventory(inventory)
+        
+    
+    
+    print("\nThe Corrupted Guard appears!")
+    simulate_boss_battle(boss_stats,player_stats,inventory)
+    
+    print("\n1. Reset game")
+    print("2. Quit game")
+    
+    choice_end = int(input("Choose: "))
+    reset_endings(choice_end,player_stats,checkpoint,endings)
+
+if __name__== "__main__":
+    main()
+
+    
+        
+    
