@@ -43,9 +43,8 @@ def addto_inventory(inventory, options):
     
     potential_items = [
         "Health Potion",
-        "Lamp",
         "Strength Potion",
-        "Treasure Key",
+        "Steak",
         "Apple"         
     ]
     
@@ -126,9 +125,8 @@ def view_weapons_and_items(inventory):
     
     item_description = {
         "Health Potion": "Restores 40 health points",
-        "Lamp": "Can be used to explore dark rooms",
         "Strength Potion": "Gives an extra 20 damage for next attack",
-        "Treasure Key": "Can be used to open chests",
+        "Steak": "A good source of protein restores 30 health points and grants 10 more damage",
         "Apple": "Restores 10 health points"
            
     }
@@ -232,6 +230,7 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
     consumables = {
         "Health Potion": {"heal": 40, "buff": 0},
         "Apple": {"heal": 10, "buff": 0},
+        "Steak": {"heal": 30, "buff": 10},
         "Strength Potion": {"heal": 0, "buff": 20}
     }
 
@@ -403,60 +402,66 @@ def parse_args(argslist):
 
 def main():
     global inventory, current_room_boss
-    inventory = {}
-    current_room_boss = "Corrupted Guard"
-    player_stats = {
-        "name": "The Hero",
-        "health": 100   
-    }
-    boss_stats = {
-        "Corrupted Guard":{
-            "health": 130,
-            "attack": 20
+    while True:
+        inventory = {}
+        current_room_boss = "Corrupted Guard"
+        player_stats = {
+            "name": "The Hero",
+            "health": 100   
         }
-    }
-    checkpoint = {
-        "player_stats": copy.deepcopy(player_stats),
-        "inventory": copy.deepcopy(inventory),
-        "boss_stats": copy.deepcopy(boss_stats)
-    }
-    endings = {
-        "reset": "You have restarted the game",
-        "quit": "You have left the adventure."
-    }
-
-    with open("Game.json", "r") as file:
-        story_scenes = json.load(file)["scenes"]
-    
-    for scene in story_scenes:
-        print("\n ========== YOU ENTERED THE DARK CASTLE ==========")
-        print("Please choose a room:")
-        
-        for number, room in scene.items():
-            print(number +". "+ room[0])
-        
-        choice = input("Enter the number of choice for your room: ")
-        
-        while choice not in scene:
-            print("Invalid choice! Please choose 1 or 2.")
-            choice = input("Enter your choice: ")
-        room_scene = {
-            1: [scene["1"][1]],
-            2: [scene["2"][1]]
+        boss_stats = {
+            "Corrupted Guard":{
+                "health": 130,
+                "attack": 30
             }
-        story_info(int(choice), room_scene)
-        display_inventory(inventory)
-        
-    
+        }
+        checkpoint = {
+            "player_stats": copy.deepcopy(player_stats),
+            "inventory": copy.deepcopy(inventory),
+            "boss_stats": copy.deepcopy(boss_stats)
+        }
+        endings = {
+            "reset": "You have restarted the game",
+            "quit": "You have left the adventure."
+        }
 
-    print("\nThe Corrupted Guard appears!")
-    simulate_boss_battle(boss_stats,player_stats,inventory)
-    
-    print("\n1. Reset game")
-    print("2. Quit game")
-    
-    choice_end = int(input("Choose: "))
-    reset_endings(choice_end,player_stats,checkpoint,endings)
+        with open("Game.json", "r") as file:
+            story_scenes = json.load(file)["scenes"]
+        
+        for scene in story_scenes:
+            print("\n ========== YOU ENTERED THE DARK CASTLE ==========")
+            print("Please choose a room:")
+            
+            for number, room in scene.items():
+                print(number +". "+ room[0])
+            
+            choice = input("Enter the number of choice for your room: ")
+            
+            while choice not in scene:
+                print("Invalid choice! Please choose 1 or 2.")
+                choice = input("Enter your choice: ")
+            room_scene = {
+                1: [scene["1"][1]],
+                2: [scene["2"][1]]
+                }
+            story_info(int(choice), room_scene)
+            display_inventory(inventory)
+            
+        
+
+        print("\nThe Corrupted Guard appears!")
+        simulate_boss_battle(boss_stats,player_stats,inventory)
+        
+        print("\n1. Reset game")
+        print("2. Quit game")
+        
+        choice_end = int(input("Choose: "))
+        if choice_end == 1:
+            reset_endings(choice_end, player_stats, boss_stats, inventory, checkpoint, endings)
+            continue
+        elif choice_end == 2:
+             reset_endings(choice_end, player_stats, boss_stats, inventory, checkpoint, endings)
+             break
 
 if __name__== "__main__":
     main()
