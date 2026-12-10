@@ -363,7 +363,7 @@ def story_info(choice, scene):
 
     # Error handling for invalid input
     if choice not in scene:
-        raise ValueError(f"Choice must be between 1 and {len(scene)}")
+        raise ValueError(f"Choice must be one of {sorted(scene)}")
     
     for line in scene[choice]:
         print(line)
