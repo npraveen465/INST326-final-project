@@ -348,8 +348,9 @@ def reset_endings(player_input, player_stats, checkpoint, endings):
 def story_info(choice, scene, item=True):
     """Show the relevant story information and option scenarios
     Args:
-        - Will take player input for which option they take as an int
-        - Will take scenario information from a dict of str lists with int keys
+        - choice (int): Will take player input for which option they take
+        - scene (dict): Will take scenario information from a dict of str lists with int keys
+        - item  (bool): whether to offer the player an item; defaults to True
     Side Effects:
         - Show story text on the screen as a string
         - Show scenario text on the screen as a string
