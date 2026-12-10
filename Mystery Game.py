@@ -1,11 +1,7 @@
 import random
 import copy
-<<<<<<< HEAD
-=======
-from argparse import ArgumentParser
->>>>>>> d60a1944f269db3eeff05cb8b6a15abf14bc38d0
 import json
-
+from argparse import ArgumentParser
 inventory = {}
 choices = dict()
 current_room_boss = "Corrupted Guard"
