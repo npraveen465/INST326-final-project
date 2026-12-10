@@ -48,10 +48,12 @@
 ## Attribution
 | Method/function          | Primary author                   | Techniques demonstrated |
 | ---                      | ---                              | --- |
-| `simulate_boss_battle`   | Nakul Praveen                    | comprehensions or generator expressions; use of a key function with `max()` |
+| `simulate_boss_battle`   | Nakul Praveen                    | Comprehensions or generator expressions; use of a key function with `max()` |
 | `view_weapons_and_items` | Gabriel Castillo                 | Sequence unpacking |
-| `display_inventory`      | Gabriel Castillo                 |  f-strings containing expressions|
-| `story_info`             | Corvidae Luz Dulcey Opina Nguyen | optional parameters and/or keyword arguments |
+| `display_inventory`      | Gabriel Castillo                 |  F-strings containing expressions|
+| `story_info`             | Corvidae Luz Dulcey Opina Nguyen | Optional parameters and/or keyword arguments |
+| `reset_endings`          | Josiah Beaubrun                  | Exception Handling |
+
 
 | | |
 | | |
