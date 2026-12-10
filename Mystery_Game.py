@@ -345,7 +345,7 @@ def reset_endings(player_input, player_stats, checkpoint, endings):
     else: 
         raise ValueError("Invalid input. Enter 1 or 2!")
 
-def story_info(choice, scene):
+def story_info(choice, scene, item=False):
     """Show the relevant story information and option scenarios
     Args:
         - Will take player input for which option they take as an int
@@ -367,8 +367,10 @@ def story_info(choice, scene):
     
     for line in scene[choice]:
         print(line)
-    print(F"\nYou discovered a item in the room!")
-    addto_inventory(inventory,3)
+    
+    if item:
+        print(f"\nYou discovered a item in the room!")
+        addto_inventory(inventory,3)
 
 def parse_args(argslist):
     """Parse command-line Arguments
