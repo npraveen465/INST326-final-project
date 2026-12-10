@@ -345,7 +345,7 @@ def reset_endings(player_input, player_stats, checkpoint, endings):
     else: 
         raise ValueError("Invalid input. Enter 1 or 2!")
 
-def story_info(choice, scene, item=False):
+def story_info(choice, scene, item=True):
     """Show the relevant story information and option scenarios
     Args:
         - Will take player input for which option they take as an int
