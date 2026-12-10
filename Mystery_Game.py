@@ -43,7 +43,9 @@ def addto_inventory(inventory, options):
     
     potential_items = [
         "Health Potion",
+        "Lamp",
         "Strength Potion",
+        "Treasure Key",
         "Steak",
         "Apple"         
     ]
@@ -91,7 +93,7 @@ def addto_inventory(inventory, options):
             player_choice = input("Pick an item or weapon by inputting its number: ")
 
 def view_weapons_and_items(inventory):
-    """ Records the weapons and items the player is currently holding
+    """ Records the weapons and items the player is currently holding in the inventory
     
 
     Args:
@@ -125,8 +127,9 @@ def view_weapons_and_items(inventory):
     
     item_description = {
         "Health Potion": "Restores 40 health points",
+        "Lamp": "Can be used to explore dark rooms",
         "Strength Potion": "Gives an extra 20 damage for next attack",
-        "Steak": "A good source of protein restores 30 health points and grants 10 more damage",
+        "Treasure Key": "Can be used to open chests",
         "Apple": "Restores 10 health points"
            
     }
@@ -153,14 +156,14 @@ def view_weapons_and_items(inventory):
 
 def display_inventory(inventory):
     """Displays the inventory of the player of weapons and items
-    
-        Args:
-            inventory (dict): A dictonary that holds the player's weapons and items
-            
-        Side Effects:
-            Prints the player's weapon quantity and damage while as well
-        prints the player's items that they are holding and what each item does. Will
-        also display no items or weapons if none in inventory. 
+
+    Args:
+        inventory (dict): A dictonary that holds the player's weapons and items
+        
+    Side Effects:
+        Prints the player's weapon quantity and damage while as well
+    prints the player's items that they are holding and what each item does. Will
+    also display no items or weapons if none in inventory. 
     """
     weapons_saved,items_avaliable = view_weapons_and_items(inventory)
     print("\n========== YOUR INVENTORY ==========")
