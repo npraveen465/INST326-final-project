@@ -185,7 +185,23 @@ def display_inventory(inventory):
     print("=========================================")
             
 
+def calculate_player_attack(inventory, weapon_damage, damage_buff=0, base_attack=5):
+    """Calculates the player's attack damage and selects their strongest available weapon.
 
+    Args:
+        inventory (dict): Dictionary mapping item/weapon names (str) to quantities (int).
+        weapon_damage (dict): Dictionary mapping weapon names (str) to damage values (int).
+        damage_buff (int, optional): Bonus damage from active consumables. Defaults to 0.
+        base_attack (int, optional): Unarmed damage if no weapons are owned. Defaults to 5.
+
+    Returns:
+        tuple: A (damage, weapon_used) pair where damage is an int and weapon_used is a str.
+    """
+    owned_weapons = [w for w, qty in inventory.items() if w in weapon_damage and qty > 0]
+    if owned_weapons:
+        best_weapon = max(owned_weapons, key=lambda w: weapon_damage[w])
+        return weapon_damage[best_weapon] + damage_buff, best_weapon
+    return base_attack + damage_buff, "fists"
 
 
 def simulate_boss_battle(boss_stats, player_stats, inventory):
@@ -206,17 +222,15 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
         - Prints the battle logs to keep track of who is winning.
 
     Returns:
-        dict: A summary of the battle outcome, including 'boss_fought', 'winner', 
-              'turns_taken', 'remaining_player_health', and 'remaining_boss_health'.
+        dict: A summary of the battle outcome, including 'boss_fought', 'winner',
+            'turns_taken', 'remaining_player_health', and 'remaining_boss_health'.
     """
     boss_name = current_room_boss
-    
     if boss_name not in boss_stats:
         print(f"Error: Boss '{boss_name}' not found in database!")
         return None
 
     current_boss = boss_stats[boss_name]
-
     if current_boss["health"] <= 0:
         print(f"{boss_name} has already been defeated!")
         return None
@@ -249,8 +263,10 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
         action = input("Choose an action ([A]ttack or [U]se Item): ").strip().lower()
 
         if action == "u":
-            usable_items = {item: qty for item, qty in inventory.items() if item in consumables and qty > 0}
-
+            usable_items = {
+                item: qty for item, qty in inventory.items()
+                if item in consumables and qty > 0
+            }
             if not usable_items:
                 print("You have no usable items! You lose your turn fumbling through your bag.")
             else:
@@ -274,16 +290,12 @@ def simulate_boss_battle(boss_stats, player_stats, inventory):
                     print("Invalid item name. Turn wasted!")
 
         else:
-            owned_weapons = [w for w, qty in inventory.items() if w in weapon_damage and qty > 0]
-
-            if owned_weapons:
-                best_weapon = max(owned_weapons, key=lambda w: weapon_damage[w])
-                dmg = weapon_damage[best_weapon] + damage_buff
-                weapon_used = best_weapon
-            else:
-                dmg = player_stats.get("base_attack", 5) + damage_buff
-                weapon_used = "fists"
-
+            dmg, weapon_used = calculate_player_attack(
+                inventory,
+                weapon_damage,
+                damage_buff,
+                player_stats.get("base_attack", 5)
+            )
             damage_buff = 0
             current_boss["health"] = max(0, current_boss["health"] - dmg)
             print(f"{player_name} attacks {boss_name} with {weapon_used} for {dmg} damage!")
