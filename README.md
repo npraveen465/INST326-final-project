@@ -27,7 +27,7 @@
 | `simulate_boss_battle` | Nakul Praveen | comprehensions or generator expressions; use of a key function with `max()` |
 | `view_weapons_and_items`| Gabriel Castillo | Sequence unpacking |
 | `display_inventory` | Gabriel Castillo |  f-strings containing expressions|
-| `story_info` | Corvidae Luz Dulcey Opina Nguyen | `with open` |
+| `story_info` | Corvidae Luz Dulcey Opina Nguyen | Looping through lines in a file. |
 
 | | |
 | | |
