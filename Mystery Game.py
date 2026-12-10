@@ -417,7 +417,7 @@ def main():
         display_inventory(inventory)
         
     
-    
+
     print("\nThe Corrupted Guard appears!")
     simulate_boss_battle(boss_stats,player_stats,inventory)
     
