@@ -362,7 +362,7 @@ def story_info(choice, scene): # TODO: Implement ArgParser function
     """
 
     # Error handling for invalid input
-    if (choice < 1) or (choice > len(scene)):
+    if choice not in scene:
         raise ValueError(f"Choice must be between 1 and {len(scene)}")
     
     for line in scene[choice]:
