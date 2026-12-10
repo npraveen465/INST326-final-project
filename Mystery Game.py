@@ -1,5 +1,7 @@
 import random
 import copy
+from argparse import ArgumentParser
+import json
 
 inventory = {}
 choices = dict()
@@ -360,6 +362,24 @@ def story_info(choice, scene): # TODO: Implement ArgParser function
         print(line)
     print(F"\nYou discovered a item in the room!")
     addto_inventory(inventory,3)
+
+def parse_args(argslist):
+    """Parse command-line Arguments
+    Expects a single argument with the filepath of a JSON story file
+    Args:
+        argslist(list of str): arguments from command-line
+    Returns:
+        dict(int key, str list): A dict of story scene information as 
+        string lists with int values from JSON input file.
+    """
+    parser = ArgumentParser()
+    parser.add_argument("filename", help="path to JSON story file")
+    args = parser.parse_args(argslist)
+    with open(args.filename,"r",encoding="utf-8") as f:
+        story = json.load(f)
+    story = {int(key): val for key, val in story.items()}
+    return story
+
 
 def main():
     inventory = {}
