@@ -1,11 +1,11 @@
 import random
 import copy
 import json
+import sys
 from Items import Weapon, Item
 from argparse import ArgumentParser
 
 inventory = {}
-choices = dict()
 current_room_boss = "Corrupted Guard"
 
 def addto_inventory(inventory, options):
@@ -327,7 +327,7 @@ def reset_endings(player_input, player_stats,boss_stats,inventory, checkpoint, e
     Args:
         player_input(int): Player input for when they want to prematurely exit a scenario or option. 
         player_stats(dict): The player's current stats ('name', 'health', 'base_attack')
-        inventory (list): The player's current inventory.
+        inventory (dict): The player's current inventory.
         boss_stats (dict): Boss names assigned to their attribute dictionaries. 
         checkpoint (dict): A saved place with the keys "player_stats", "inventory", and "boss_stats", taken before 
             an option or at the start of the game. 
@@ -402,19 +402,21 @@ def parse_args(argslist):
         argslist(list of str): arguments from command-line
     Returns:
         dict(int key, str list): A dict of story scene information as 
-        string lists with int keys from JSON input file.
+        string lists with keys from JSON input file, or default
+        GAME.json
     """
     parser = ArgumentParser()
-    parser.add_argument("filename", help="path to JSON story file")
+    parser.add_argument("filename", nargs="?", default="Game.json", help="path to JSON story file")
     args = parser.parse_args(argslist)
     with open(args.filename,"r",encoding="utf-8") as f:
         story = json.load(f)
-    story = {int(key): val for key, val in story.items()}
+    story = {key: val for key, val in story.items()}
     return story
 
 
 def main():
     global inventory, current_room_boss
+    args = parse_args(sys.argv[1:])
     while True:
         inventory = {}
         current_room_boss = "Corrupted Guard"
@@ -438,8 +440,7 @@ def main():
             "quit": "You have left the adventure."
         }
 
-        with open("Game.json", "r") as file:
-            story_scenes = json.load(file)["scenes"]
+        story_scenes = args["scenes"]
         
         for scene in story_scenes:
             print("\n ========== YOU ENTERED THE DARK CASTLE ==========")
@@ -468,7 +469,11 @@ def main():
         print("\n1. Reset game")
         print("2. Quit game")
         
-        choice_end = int(input("Choose: "))
+        choice_end = input("Choose: ")
+        while not choice_end.isdigit():
+            choice_end = input("Choose an Integer: ")
+        choice_end = int(choice_end)
+        
         if choice_end == 1:
             reset_endings(choice_end, player_stats, boss_stats, inventory, checkpoint, endings)
             continue
