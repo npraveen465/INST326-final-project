@@ -4,21 +4,18 @@ class Weapon():
     Attributes:
         name (str): The name of the weapon.
         dmg  (int): The damage stat of the weapon.
-        desc (str): The description of the weapon.
     """
-    __init__(self, name, dmg, desc):
+    __init__(self, name, dmg):
         """Initializes an instance of the Weapon class.
 
         Args:
             name (str): The name of the weapon.
             dmg  (int): The damage stat of the weapon.
-            desc (str): The description of the weapon.
         
         Side effects: Sets all object attributes.
         """
         self.name = name
         self.dmg  = dmg
-        self.desc = desc
 
 class Item():
     """Represents a collectible healing item.
