@@ -16,8 +16,7 @@
    cd path/to/INST326-final-project
 3. Make sure the Mystery_Game.py and Game.json files are in the same folder.
 4. Make sure to set the current directory to the folder holding the two files
-5. Run python Mystery_Game.py to start the game, with an optional story scenes JSON file (default is Game.json)
-6. There are no command-line arguments to start the game.
+5. Run python Mystery_Game.py to start the game, with an optional story scenes JSON filepath as a command-line argument (default is Game.json)
 
 ## How to Use the Program & Interpret Output
 1. When the program starts, the player is given a screen indicating that they entered the dark castle
