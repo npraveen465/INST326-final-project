@@ -23,10 +23,10 @@ WEAPONS = [
 WEPCOUNT = len(WEAPONS)
 
 ITEMS = [
-    ("Health Potion"),
-    ("Strength Potion"),
-    ("Steak"),
-    ("Apple")        
+    ("Health Potion", 40, "Restores 40 health points"),
+    ("Strength Potion", 20, "Gives an extra 20 damage for next attack"),
+    ("Steak", 30, "A good source of protein restores 30 health points and grants 10 more damage"),
+    ("Apple", 10, "Restores 10 health points")
 ]
 ITEMCOUNT = len(ITEMS)
 

@@ -16,6 +16,14 @@ class Weapon():
         """
         self.name = name
         self.dmg  = dmg
+    
+    def __str__(self):
+        """Provides informal string representation of self.
+
+        Returns:
+            self.name (str): The weapon's name.
+        """
+        return self.name
 
 
 class Item():
@@ -39,3 +47,11 @@ class Item():
         self.name = name
         self.heal = heal
         self.desc = desc
+
+    def __str__(self):
+        """Provides informal string representation of self.
+
+        Returns:
+            self.name (str): The item's name.
+        """
+        return self.name
