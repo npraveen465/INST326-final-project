@@ -3,6 +3,7 @@ import copy
 import json
 from Items import Weapon, Item
 from argparse import ArgumentParser
+
 inventory = {}
 choices = dict()
 current_room_boss = "Corrupted Guard"
@@ -376,7 +377,6 @@ def story_info(choice, scene, item=True):
     Side Effects:
         - Show story text on the screen as a string
         - Show scenario text on the screen as a string
-        # TODO - Call item storage and effects depending on player choice
     Returns:
         - Nothing
     Exceptions:
