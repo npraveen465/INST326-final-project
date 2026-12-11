@@ -344,6 +344,11 @@ def reset_endings(player_input, player_stats,boss_stats,inventory, checkpoint, e
         ValueError: If player_input is not 1 or 2. 
     """
 
+    required_keys = {"player_stats", "inventory", "boss_stats"}
+    missing_keys = required_keys - set(checkpoint)    
+    if missing_keys:
+        raise ValueError(f"Checkpoint is missing: {sorted(missing_keys)}")
+
     if player_input == 1:
         player_stats.clear()
         player_stats.update(copy.deepcopy(checkpoint["player_stats"]))
@@ -361,12 +366,14 @@ def reset_endings(player_input, player_stats,boss_stats,inventory, checkpoint, e
         print(endings.get("reset", "Your progress has been reset."))
 
     elif player_input == 2:
+        outcome = "Victory" if player_stats.get("health", 0) > 0 else "Defeat"  
         print(endings.get("quit", "You have left the adventure."))
+        print(f"Result: {outcome}")
         print(f"Health remaining: {player_stats.get('health', 0)}")
         print(f"Items held: {list(inventory)}")
 
-    else: 
-        raise ValueError("Invalid input. Enter 1 or 2!")
+    else:
+        raise ValueError("Invalid input.")
 
 def story_info(choice, scene, item=True):
     """Show the relevant story information and option scenarios
