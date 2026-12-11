@@ -51,17 +51,20 @@ def addto_inventory(inventory, options):
         choice integer range, or not an integer
     """
     
-    listChoice = [WEAPONS[random.randint(0,WEPCOUNT-1)]]
+    rand = random.randint(0,WEPCOUNT-1)
+    listChoice = list(Weapon(WEAPONS[rand][0], WEAPONS[rand][1]))
     display_options = "0: " + listChoice[0] + ". "
     i = 1
     
     while i < (options):
         if(random.randint(0,1) == 0):
-            listChoice.append(WEAPONS[random.randint(0,WEPCOUNT-1)])
+            rand = random.randint(0,WEPCOUNT-1)
+            listChoice.append(Weapon(WEAPONS[rand][0], WEAPONS[rand][1]))
             display_options = display_options + f"{i}: " + listChoice[i] + ". "
             
         else:
-            listChoice.append(ITEMS[random.randint(0,ITEMCOUNT-1)])
+            rand = random.randint(0,ITEMCOUNT-1)
+            listChoice.append(Item(ITEMS[rand][0], ITEM[rand][1], ITEM[rand][2]))
             display_options = display_options + f"{i}: " + listChoice[i] + ". "
         
         i += 1
