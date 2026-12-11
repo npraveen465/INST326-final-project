@@ -5,7 +5,7 @@ class Weapon():
         name (str): The name of the weapon.
         dmg  (int): The damage stat of the weapon.
     """
-    __init__(self, name, dmg):
+    def __init__(self, name, dmg):
         """Initializes an instance of the Weapon class.
 
         Args:
@@ -17,6 +17,7 @@ class Weapon():
         self.name = name
         self.dmg  = dmg
 
+
 class Item():
     """Represents a collectible healing item.
 
@@ -25,7 +26,7 @@ class Item():
         heal (int): The healing stat of the item.
         desc (str): The description of the item.
     """
-    __init__(self, name, heal, desc):
+    def __init__(self, name, heal, desc):
     """Initializes an instance of the Item class.
 
         Args:
