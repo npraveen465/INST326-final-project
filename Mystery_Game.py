@@ -8,6 +8,28 @@ from argparse import ArgumentParser
 inventory = {}
 current_room_boss = "Corrupted Guard"
 
+WEAPONS = [
+    ("Great Sword", 50),
+    ("Dagger", 10),
+    ("Sword", 30),
+    ("Iron Mace", 40),
+    ("Axe", 20),
+    ("Throwing Knife", 10),
+    ("Slingshot", 20),
+    ("Bow", 30),
+    ("Long Bow", 40),
+    ("Crossbow", 50)    
+]
+WEPCOUNT = len(WEAPONS)
+
+ITEMS = [
+    ("Health Potion"),
+    ("Strength Potion"),
+    ("Steak"),
+    ("Apple")        
+]
+ITEMCOUNT = len(ITEMS)
+
 def addto_inventory(inventory, options):
     """
     Generates a random list of weapons and items for player to choose one to 
@@ -28,41 +50,18 @@ def addto_inventory(inventory, options):
         ValueError if player choice is a negative integer, outside of option
         choice integer range, or not an integer
     """
-    potential_weapons = [
-        "Great Sword",
-        "Dagger",
-        "Sword",
-        "Iron Mace",
-        "Axe",
-        "Throwing Knife",
-        "Slingshot",
-        "Bow",
-        "Long Bow",
-        "Crossbow"    
-    ]
     
-    WEPCOUNT = len(potential_weapons)
-    
-    potential_items = [
-        "Health Potion",
-        "Strength Potion",
-        "Steak",
-        "Apple"         
-    ]
-    
-    ITEMCOUNT = len(potential_items)
-    
-    listChoice = [potential_weapons[random.randint(0,WEPCOUNT-1)]]
+    listChoice = [WEAPONS[random.randint(0,WEPCOUNT-1)]]
     display_options = "0: " + listChoice[0] + ". "
     i = 1
     
     while i < (options):
         if(random.randint(0,1) == 0):
-            listChoice.append(potential_weapons[random.randint(0,WEPCOUNT-1)])
+            listChoice.append(WEAPONS[random.randint(0,WEPCOUNT-1)])
             display_options = display_options + f"{i}: " + listChoice[i] + ". "
             
         else:
-            listChoice.append(potential_items[random.randint(0,ITEMCOUNT-1)])
+            listChoice.append(ITEMS[random.randint(0,ITEMCOUNT-1)])
             display_options = display_options + f"{i}: " + listChoice[i] + ". "
         
         i += 1
