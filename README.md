@@ -48,7 +48,7 @@
 | `display_inventory`      | Gabriel Castillo                 | f-strings containing expressions |
 | `simulate_boss_battle`   | Nakul Praveen                    | use of a key function with `max()` |
 | `calculate_player_attack`| Nakul Praveen                    | comprehensions or generator expressions |
-| `reset_endings`          | Josiah Beaubrun                  | Conditional expressions |
+| `reset_endings`          | Josiah Beaubrun                  | conditional expressions ; set operations |
 | `story_info`             | Corvidae Luz Dulcey Opina Nguyen | optional parameters and/or keyword arguments |
 | `parse_args`             | Biruk Sibani                     | `ArgumentParser` class from the argparse module |
 | `main`                   | Gabriel Castillo                 | `with` statement |
