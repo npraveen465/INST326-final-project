@@ -391,7 +391,7 @@ def story_info(choice, scene, item=True):
         print(line)
     
     if item:
-        print(f"\nYou discovered a item in the room!")
+        print(f"\nYou discovered an item in the room!")
         addto_inventory(inventory,3)
 
 def parse_args(argslist):
