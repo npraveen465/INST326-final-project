@@ -114,6 +114,7 @@ def view_weapons_and_items(inventory):
     weapon_saved = {}
     items_avaliable= {}
     
+    # TODO GET RID OF THIS DICT AND THE ITEM DESCRIPTION DICT AND REPLACE THEM WITH THE NOW CREATED OBJECTS
     weapon_stats = {
         "Great Sword": 50,
         "Dagger": 10,
