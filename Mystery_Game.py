@@ -1,6 +1,7 @@
 import random
 import copy
 import json
+from Items import Weapon, Item
 from argparse import ArgumentParser
 inventory = {}
 choices = dict()
