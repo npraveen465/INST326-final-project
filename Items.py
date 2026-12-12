@@ -24,6 +24,24 @@ class Weapon():
             self.name (str): The weapon's name.
         """
         return self.name
+        
+    def __eq__(self, other):
+        """Returns true if self and other object have the same item name
+        
+        Returns:
+            result(boolean): True if objects have the same name, false otherwise
+        """
+        if not isinstance(other, Weapon):
+            return False
+        return (self.name == other.name)
+
+    def __hash__(self):
+        """Returns hash value of object
+
+        Returns:
+            hash(int): hash value of object based on name
+        """
+        return hash(self.name)
 
 
 class Item():
@@ -35,7 +53,7 @@ class Item():
         desc (str): The description of the item.
     """
     def __init__(self, name, heal, desc):
-    """Initializes an instance of the Item class.
+        """Initializes an instance of the Item class.
 
         Args:
             name (str): The name of the item.
@@ -55,3 +73,21 @@ class Item():
             self.name (str): The item's name.
         """
         return self.name
+
+    def __eq__(self, other):
+        """Returns true if self and other object have the same item name
+        
+        Returns:
+            result(boolean): True if objects have the same name, false otherwise)
+        """
+        if not isinstance(other, Item):
+            return False
+        return (self.name == other.name)
+
+    def __hash__(self):
+        """Returns hash value of object
+
+        Returns:
+            hash(int): hash value of object based on name
+        """
+        return hash(self.name)
