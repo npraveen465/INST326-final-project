@@ -43,7 +43,7 @@
 ## Attribution
 | Method/function          | Primary author                   | Techniques demonstrated |
 | ---                      | ---                              | --- |
-| `addto_inventory`        | Biruk Sibani                     | Random module |
+| `addto_inventory`        | Biruk Sibani                     | use of json.dumps(), json.loads(), json.dump(), or json.load() |
 | `view_weapons_and_items` | Gabriel Castillo                 | Sequence unpacking |
 | `display_inventory`      | Gabriel Castillo                 | f-strings containing expressions |
 | `simulate_boss_battle`   | Nakul Praveen                    | use of a key function with `max()` |
