@@ -52,20 +52,20 @@ def addto_inventory(inventory, options):
     """
     
     rand = random.randint(0,WEPCOUNT-1)
-    listChoice = list(Weapon(WEAPONS[rand][0], WEAPONS[rand][1]))
-    display_options = "0: " + listChoice[0] + ". "
+    listChoice = [Weapon(WEAPONS[rand][0], WEAPONS[rand][1])]
+    display_options = "0: " + str(listChoice[0]) + ". "
     i = 1
     
     while i < (options):
         if(random.randint(0,1) == 0):
             rand = random.randint(0,WEPCOUNT-1)
             listChoice.append(Weapon(WEAPONS[rand][0], WEAPONS[rand][1]))
-            display_options = display_options + f"{i}: " + listChoice[i] + ". "
+            display_options = display_options + f"{i}: {str(listChoice[i])}. "
             
         else:
             rand = random.randint(0,ITEMCOUNT-1)
-            listChoice.append(Item(ITEMS[rand][0], ITEM[rand][1], ITEM[rand][2]))
-            display_options = display_options + f"{i}: " + listChoice[i] + ". "
+            listChoice.append(Item(ITEMS[rand][0], ITEMS[rand][1], ITEMS[rand][2]))
+            display_options = display_options + f"{i}: {str(listChoice[i])}. "
         
         i += 1
             
@@ -81,7 +81,7 @@ def addto_inventory(inventory, options):
         
         
         if 0 <= player_choice < options:
-            addition = listChoice[player_choice]
+            addition = str(listChoice[player_choice])
             if addition in inventory:
                 inventory[addition] = (inventory[addition] + 1)
             else:
@@ -373,7 +373,7 @@ def reset_endings(player_input, player_stats,boss_stats,inventory, checkpoint, e
         print(endings.get("quit", "You have left the adventure."))
         print(f"Result: {outcome}")
         print(f"Health remaining: {player_stats.get('health', 0)}")
-        print(f"Items held: {list(inventory)}")
+        print(f"Items held: {list(inventory.keys())}")
 
     else:
         raise ValueError("Invalid input.")
