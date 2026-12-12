@@ -45,10 +45,7 @@ def addto_inventory(inventory, options):
         Displays what weapons and items the player can choose from. Modifies
         inventory dictionary by adding player choice item or weapon to said
         dictionary and updating quantity if said choice is already present.
-        
-    Raises:
-        ValueError if player choice is a negative integer, outside of option
-        choice integer range, or not an integer
+        Prompts player for another input if input is invalid
     """
     
     rand = random.randint(0,WEPCOUNT-1)
